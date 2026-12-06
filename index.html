@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16845b">
+  <meta name="description" content="Media pembelajaran interaktif Bahasa Arab kelas VII tema lingkungan.">
+  <title>عَالَمُنَا الْجَمِيلُ — Dunia Kita yang Indah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-locked">
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">🌿</div>
+    <div class="eyebrow">عَالَمُنَا الْجَمِيلُ • RUANG BELAJAR</div>
+    <h1 id="authTitle">Selamat Datang!</h1>
+    <p class="auth-lead">Masuk untuk mulai belajar Bahasa Arab tentang lingkungan.</p>
+    <div class="auth-tabs"><button class="auth-tab active" data-mode="login">Masuk</button><button class="auth-tab" data-mode="register">Daftar Siswa</button></div>
+    <form id="authForm">
+      <label>Nama lengkap <input id="authName" autocomplete="name" placeholder="Nama siswa" /></label>
+      <label>Email / username <input id="authEmail" type="text" required autocomplete="username" placeholder="contoh: siswa@email.com" /></label>
+      <label>Kata sandi <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimal 6 karakter" /></label>
+      <button class="btn primary auth-submit" type="submit" id="authSubmit">Masuk ke Website →</button>
+    </form>
+    <p class="auth-message" id="authMessage" aria-live="polite"></p>
+    <p class="auth-note">Mode akun demo: data akun disimpan di browser/perangkat ini. Jangan gunakan kata sandi pribadi.</p>
+    <div class="demo-login"><b>Akun guru demo</b><br>Username: <code>guru</code> &nbsp; Kata sandi: <code>Guru123!</code></div>
+  </div>
+</div>
+<div class="user-bar" id="userBar" hidden><span id="userGreeting"></span><button id="logoutBtn" class="btn light">Keluar</button></div>
+
+<header class="topbar">
+  <a class="brand" href="#home"><span class="brand-icon">🌿</span><span>عَالَمُنَا الْجَمِيلُ<small>Dunia Kita yang Indah</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+  <nav id="nav">
+    <a href="#home">Beranda</a><a href="#tujuan">Tujuan</a><a href="#mufradat">Mufradat</a><a href="#hiwar">Hiwar</a><a href="#qiraah">Qira'ah</a><a href="#tarkib">Tarkib</a><a href="#latihan">Latihan</a><a href="#dashboard" id="teacherNav" hidden>Dashboard Guru</a>
+  </nav>
+  <button class="sound-toggle" id="musicToggle" title="Musik latar">♫ <span>Musik: Mati</span></button>
+</header>
+
+<main>
+<section class="hero section" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">BAHASA ARAB • KELAS VII SMP/MTs</span>
+    <h1>مَوْضُوعُ <em>الْبِيئَةِ</em></h1>
+    <h2>عَالَمُنَا الْجَمِيلُ</h2>
+    <p class="hero-sub">Mari Belajar Bahasa Arab tentang Lingkungan</p>
+    <p class="hero-desc">Jelajahi kosakata, percakapan, bacaan, dan permainan seru. Yuk, jadi sahabat bumi yang menjaga kebersihan!</p>
+    <a class="btn primary" href="#tujuan">Mulai Belajar <span>→</span></a>
+    <div class="hero-points"><span>🌱 Belajar sambil bermain</span><span>🔊 Audio pelafalan</span><span>⭐ Kuis interaktif</span></div>
+  </div>
+  <div class="hero-art" aria-label="Ilustrasi taman yang asri">
+    <div class="sun"></div><div class="cloud cloud1"></div><div class="cloud cloud2"></div>
+    <div class="hill hill-back"></div><div class="hill hill-front"></div>
+    <div class="river"></div><div class="tree tree1"><i></i><b></b></div><div class="tree tree2"><i></i><b></b></div>
+    <div class="flower f1">🌼</div><div class="flower f2">🌷</div><div class="flower f3">🌻</div>
+    <div class="bin">🗑️</div><div class="kid kid1"><span>👦🏻</span><small>أَحْمَدُ</small></div><div class="kid kid2"><span>👧🏻</span><small>فَاطِمَةُ</small></div>
+    <div class="bird">🐦</div><div class="art-label">🌍 بيئتنا أمانة</div>
+  </div>
+</section>
+
+<section class="section teacher-dashboard" id="dashboard" hidden><div class="section-heading"><span class="eyebrow">AREA PENGAJAR</span><h2>Dashboard Guru 👩‍🏫</h2><p>Daftar akun siswa yang terdaftar pada browser ini.</p></div><div class="student-list" id="studentList"></div></section>
+<section class="section goals" id="tujuan">
+  <div class="section-heading"><span class="eyebrow">01 • ARAH BELAJAR</span><h2>Tujuan Pembelajaran 🎯</h2><p>Setelah belajar, kamu diharapkan mampu:</p></div>
+  <div class="goal-grid">
+    <article class="goal-card"><span>📚</span><h3>Mengenali kosakata</h3><p>Mengenali mufradat Bahasa Arab tentang lingkungan.</p></article>
+    <article class="goal-card"><span>🗣️</span><h3>Melafalkan dengan tepat</h3><p>Mengucapkan kosakata dengan pelafalan yang benar.</p></article>
+    <article class="goal-card"><span>💡</span><h3>Memahami arti</h3><p>Memahami makna kosakata dalam Bahasa Indonesia.</p></article>
+    <article class="goal-card"><span>✍️</span><h3>Membuat kalimat</h3><p>Menyusun kalimat sederhana tentang lingkungan.</p></article>
+    <article class="goal-card"><span>📖</span><h3>Memahami bacaan</h3><p>Membaca dan memahami teks pendek tentang kebersihan.</p></article>
+  </div>
+</section>
+
+<section class="section vocab-section" id="mufradat">
+  <div class="section-heading"><span class="eyebrow">02 • TAMBAH KOSAKATA</span><h2>مُفْرَدَاتٌ — Mufradat 🌳</h2><p>Tekan kartu atau tombol speaker untuk mendengar pelafalan. Pilih kategori agar lebih mudah mengingat.</p></div>
+  <div class="vocab-tools"><div class="filters" id="filters"></div><input id="vocabSearch" type="search" placeholder="🔎 Cari kosakata Arab atau Indonesia..." aria-label="Cari kosakata"></div>
+  <div class="vocab-count" id="vocabCount"></div><div class="vocab-grid" id="vocabGrid"></div>
+</section>
+
+<section class="section dialogue-section" id="hiwar">
+  <div class="section-heading"><span class="eyebrow">03 • BERCAKAP-CAKAP</span><h2>حِوَارٌ — Hiwar 💬</h2><p>Ayo simak percakapan Ahmad dan Ali tentang kebersihan sekolah.</p></div>
+  <div class="dialogue-stage"><div class="dialogue-person"><div class="avatar boy">👦🏻</div><b>أَحْمَدُ</b><small>Ahmad</small></div><div class="speech-area">
+    <div class="speech" id="speech"><div class="arabic">هَلْ تُحِبُّ الْبِيئَةَ النَّظِيفَةَ؟</div><p>Apakah kamu menyukai lingkungan yang bersih?</p></div>
+    <div class="dialogue-controls"><button class="btn primary" id="playDialogue">▶ Putar Percakapan</button><button class="btn light" id="prevLine">← Sebelumnya</button><button class="btn light" id="nextLine">Berikutnya →</button></div><div class="line-progress" id="lineProgress">Kalimat 1 dari 5</div>
+  </div><div class="dialogue-person"><div class="avatar girl">👧🏻</div><b>عَلِيٌّ</b><small>Ali</small></div></div>
+  <div class="dialogue-transcript" id="transcript"></div>
+</section>
+
+<section class="section reading-section" id="qiraah">
+  <div class="section-heading"><span class="eyebrow">04 • AYO MEMBACA</span><h2>قِرَاءَةٌ — Qira'ah 📖</h2><p>Baca teks berikut. Kamu bisa mendengarkan seluruh teks atau per kalimat.</p></div>
+  <div class="reading-layout"><article class="reading-card"><h3 class="arabic">الْبِيئَةُ النَّظِيفَةُ</h3><div id="readingLines"></div><div class="reading-actions"><button class="btn primary" id="readAll">🔊 Dengarkan Semua</button><button class="btn light" id="stopReading">■ Berhenti</button></div></article>
+  <div class="clean-compare"><div class="compare clean"><div>🌳🌼🦋</div><b>الْبِيئَةُ النَّظِيفَةُ</b><span>Lingkungan bersih</span><p>Udara segar, tanaman tumbuh, sampah pada tempatnya.</p></div><div class="compare dirty"><div>🏭🗑️💨</div><b>الْبِيئَةُ الْمُلَوَّثَةُ</b><span>Lingkungan tercemar</span><p>Sampah berserakan dan udara tidak sehat.</p></div></div></div>
+  <div class="translation"><b>Terjemahan:</b> Kebersihan sangat penting dalam kehidupan kita. Kita hidup di lingkungan. Kita harus menjaga kebersihan sekolah dan rumah. Kita meletakkan sampah di tempat sampah, serta menanam pepohonan dan bunga. Lingkungan yang bersih menjadikan hidup kita sehat dan indah.</div>
+</section>
+
+<section class="section tarkib-section" id="tarkib">
+ <div class="section-heading"><span class="eyebrow">05 • SUSUN KALIMAT</span><h2>تَرْكِيبٌ — Tarkib ✍️</h2><p>Pelajari pola sederhana: <b>kata benda + kata sifat</b>.</p></div>
+ <div class="pattern"><div class="pattern-chip"><span>الْمُبْتَدَأُ</span><b>Kata benda</b></div><span class="plus">+</span><div class="pattern-chip"><span>الْخَبَرُ</span><b>Kata sifat</b></div><span class="equals">=</span><div class="pattern-chip result"><span>جُمْلَةٌ اِسْمِيَّةٌ</span><b>Kalimat nominal</b></div></div>
+ <div class="example-grid" id="examples"></div>
+ <div class="builder"><h3>🧩 Coba susun kalimatmu!</h3><p>Pilih kata benda dan kata sifat, lalu tekan Susun.</p><div class="builder-controls"><select id="nounSelect" aria-label="Pilih kata benda"></select><span>+</span><select id="adjSelect" aria-label="Pilih kata sifat"></select><button class="btn primary" id="buildSentence">Susun Kalimat</button></div><div class="built-result" id="builtResult">Hasil kalimatmu akan muncul di sini.</div></div>
+</section>
+
+<section class="section quiz-section" id="latihan">
+ <div class="section-heading"><span class="eyebrow">06 • UJI PEMAHAMAN</span><h2>لَعِبَةٌ وَتَدْرِيبٌ — Latihan 🎮</h2><p>Jawab pertanyaan berikut dan kumpulkan bintang!</p></div>
+ <div class="quiz-card"><div class="quiz-top"><span id="quizNumber">Soal 1/8</span><span id="score">⭐ Skor: 0</span></div><div class="quiz-progress"><i id="quizBar"></i></div><h3 id="question">Apa arti الْبِيئَةُ?</h3><div class="answers" id="answers"></div><div class="quiz-feedback" id="feedback" aria-live="polite"></div><button class="btn primary" id="nextQuestion" disabled>Soal Berikutnya →</button></div>
+</section>
+</main>
+<footer><div class="footer-leaf">🌿</div><b>عَالَمُنَا الْجَمِيلُ</b><p>Belajar Bahasa Arab • Sayangi lingkungan • Jaga bumi kita</p><small>Media pembelajaran Bahasa Arab kelas VII SMP/MTs</small></footer>
+<script src="script.js"></script>
+</body></html>
